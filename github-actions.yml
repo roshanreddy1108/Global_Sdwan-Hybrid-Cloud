@@ -1,0 +1,14 @@
+name: Infra-CI
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Terraform Format
+        run: terraform fmt -check
+      - name: Ansible Lint
+        run: ansible-lint ansible/playbooks/
+      - name: Python Tests
+        run: pytest python-automation/

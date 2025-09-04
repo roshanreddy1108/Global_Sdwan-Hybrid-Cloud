@@ -1,0 +1,9 @@
+{
+  "dashboard": {
+    "title": "SD-WAN Global Health",
+    "panels": [
+      { "type": "graph", "title": "BGP Neighbors", "targets": [] },
+      { "type": "graph", "title": "Tunnel Health", "targets": [] }
+    ]
+  }
+}

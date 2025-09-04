@@ -1,0 +1,10 @@
+- hosts: paloalto
+  tasks:
+    - name: Push security policy
+      panos_security_rule:
+        provider: '{{ provider }}'
+        rule_name: "Allow-HTTPS"
+        source_zone: ["untrust"]
+        destination_zone: ["trust"]
+        application: ["ssl"]
+        action: "allow"
